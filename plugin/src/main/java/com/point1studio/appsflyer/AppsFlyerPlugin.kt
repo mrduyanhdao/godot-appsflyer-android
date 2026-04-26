@@ -154,10 +154,11 @@ class AppsFlyerPlugin(godot: Godot) : GodotPlugin(godot) {
         revenue: Double,
         jsonAdditionalParams: String,
     ) {
+        // Case-insensitive enum lookup: "google_admob", "GOOGLE_ADMOB" all work
         val mediation = try {
-            MediationNetwork.valueOf(mediationNetwork)
+            MediationNetwork.valueOf(mediationNetwork.uppercase())
         } catch (e: IllegalArgumentException) {
-            Log.w(TAG, "Unknown mediation network: $mediationNetwork, defaulting to ${MediationNetwork.GOOGLE_ADMOB}")
+            Log.w(TAG, "Unknown mediation network: $mediationNetwork, defaulting to GOOGLE_ADMOB")
             MediationNetwork.GOOGLE_ADMOB
         }
 
@@ -170,7 +171,7 @@ class AppsFlyerPlugin(godot: Godot) : GodotPlugin(godot) {
 
         val additionalParams = jsonToMap(jsonAdditionalParams)
         AppsFlyerLib.getInstance().logAdRevenue(adRevenueData, additionalParams)
-        Log.d(TAG, "Ad revenue logged: network=$monetizationNetwork, revenue=$revenue $currencyCode")
+        Log.d(TAG, "Ad revenue logged: network=$monetizationNetwork, mediation=$mediation, revenue=$revenue $currencyCode")
     }
 
     // =========================================================================
