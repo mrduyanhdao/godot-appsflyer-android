@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+*/build/
+
+# IDE
+.idea/
+*.iml
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Binaries
+*.apk
+*.aab
+
+# Godot (compileOnly, not distributed)
+plugin/libs/*.aar
+plugin/libs/*.jar
