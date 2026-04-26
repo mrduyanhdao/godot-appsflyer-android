@@ -4,6 +4,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Required for AppsFlyer device ID collection on Android 11+ (API 30+) -->
+    <queries>
+        <package android:name="com.appsflyer.android.deviceid" />
+    </queries>
+
     <application>
         <meta-data
             android:name="org.godotengine.plugin.v2.AppsFlyerAndroid"
